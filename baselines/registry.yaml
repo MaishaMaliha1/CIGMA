@@ -1,0 +1,22 @@
+# Baseline implementations referenced by the CIGMA paper.
+# setup_baselines.py installs each project into third_party/ without modifying
+# the CIGMA package or the external project's source tree.
+baselines:
+  divprune:
+    repository: https://github.com/vbdi/divprune.git
+    directory: third_party/divprune
+  efficientllava:
+    repository: https://github.com/liangynTHU/EfficientLLaVA.git
+    directory: third_party/EfficientLLaVA
+  mdp:
+    repository: https://github.com/NVlabs/MDP.git
+    directory: third_party/MDP
+  cobalt:
+    repository: https://github.com/rarefin/CoBalT.git
+    directory: third_party/CoBalT
+  ravl:
+    repository: https://github.com/Stanford-AIMI/RaVL.git
+    directory: third_party/RaVL
+  chg:
+    repository: https://github.com/andrewnam/causal_head_gating.git
+    directory: third_party/causal_head_gating

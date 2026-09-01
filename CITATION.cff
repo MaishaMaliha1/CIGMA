@@ -1,0 +1,9 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite the CIGMA CVPR 2026 paper."
+title: "CIGMA: Causal Information-Gain Mechanistic Attribution of Attention Heads in Vision Transformers"
+type: software
+authors:
+  - name: "Maisha Maliha"
+  - name: "Dean F. Hougen"
+year: 2026
+license: MIT

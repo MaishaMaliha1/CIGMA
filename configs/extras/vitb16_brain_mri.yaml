@@ -1,0 +1,30 @@
+dataset:
+  name: brain_mri
+  root: ./data/brain_mri
+  split: test
+  batch_size: 1
+  num_workers: 4
+  tp_fraction: 0.40
+model:
+  family: vit
+  model_id: vit_base_patch16_224
+  checkpoint: checkpoints/vitb16_brain_mri.pt
+  dtype: float32
+  device_map: auto
+  prompt_template: ""
+mask:
+  mask_res: 32
+  num_steps: 250
+  lr: 0.05
+  lambda_js: 1.0
+  lambda_l1: 0.01
+  lambda_tv: 0.10
+  rho: 0.35
+  temperature: 1.0
+cigma:
+  top_k: 16
+  max_scoring_images: null
+run:
+  seed: 42
+  seeds: [42,43,44]
+  output_dir: outputs

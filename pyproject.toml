@@ -1,0 +1,28 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "cigma"
+version = "1.0.0"
+description = "Causal Information-Gain Mechanistic Attribution of attention heads in vision transformers"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+  {name = "Maisha Maliha"},
+  {name = "Dean F. Hougen"}
+]
+dependencies = [
+  "torch>=2.3", "torchvision>=0.18", "transformers>=4.46,<5",
+  "accelerate>=0.34", "huggingface-hub>=0.24", "sentencepiece>=0.2",
+  "protobuf>=4.25", "safetensors>=0.4", "timm>=1.0", "numpy>=1.26",
+  "scipy>=1.13", "Pillow>=10.4", "PyYAML>=6.0", "tqdm>=4.66",
+  "pandas>=2.2", "scikit-learn>=1.5"
+]
+
+[project.scripts]
+cigma = "cigma.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["cigma*"]

@@ -1,0 +1,37 @@
+dataset:
+  name: celeba_blondhair
+  root: ./data
+  split: test
+  batch_size: 1
+  num_workers: 4
+  tp_fraction: 0.40
+model:
+  family: internvl2
+  model_id: OpenGVLab/InternVL2-26B
+  dtype: bfloat16
+  device_map: auto
+  trust_remote_code: true
+  use_flash_attention_2: false
+  load_in_8bit: false
+  max_num_tiles: 12
+  use_thumbnail: true
+  class_scoring: sequence_loglikelihood
+  prompt_template: "Classify the image into exactly one of the dataset classes. Answer only with the class name."
+mask:
+  mask_res: 32
+  num_steps: 250
+  lr: 0.05
+  lambda_js: 1.0
+  lambda_l1: 0.01
+  lambda_tv: 0.10
+  rho: 0.35
+  temperature: 1.0
+cigma:
+  top_k: 16
+  max_scoring_images: null
+run:
+  seed: 42
+  seeds: [42, 43, 44]
+  output_dir: outputs
+  save_masks: false
+  recompute_masks_after_pruning: false

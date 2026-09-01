@@ -1,0 +1,35 @@
+dataset:
+  name: cifar10
+  root: ./data
+  split: test
+  batch_size: 1
+  num_workers: 4
+  tp_fraction: 0.40
+model:
+  family: llava16
+  model_id: llava-hf/llava-v1.6-mistral-7b-hf
+  dtype: bfloat16
+  device_map: auto
+  trust_remote_code: false
+  use_flash_attention_2: false
+  load_in_8bit: false
+  class_scoring: sequence_loglikelihood
+  prompt_template: "Classify the image into exactly one of the dataset classes. Answer only with the class name."
+mask:
+  mask_res: 32
+  num_steps: 250
+  lr: 0.05
+  lambda_js: 1.0
+  lambda_l1: 0.01
+  lambda_tv: 0.10
+  rho: 0.35
+  temperature: 1.0
+cigma:
+  top_k: 16
+  max_scoring_images: null
+run:
+  seed: 42
+  seeds: [42, 43, 44]
+  output_dir: outputs
+  save_masks: false
+  recompute_masks_after_pruning: true
